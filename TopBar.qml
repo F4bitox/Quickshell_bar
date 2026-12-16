@@ -73,8 +73,10 @@ Scope {
                             BatteryWidget { 
                                 id: battery
                                 anchors.centerIn: parent
-                                color: battery.percentage <= 15 ? "black" :"#ffd5b2"
-                                font { bold: true }
+                                fontBatteryColor: battery.percentage <= 15 ? "black" :"#ffd5b2"
+                                iconBatteryColor: battery.percentage <= 15 ? "black" :"#ffd5b2"
+                                fontBattery { bold: true; }
+                                iconBattery { pixelSize: 15 }
                             }
                         }
                     }
