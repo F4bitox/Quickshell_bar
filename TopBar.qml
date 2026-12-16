@@ -2,6 +2,9 @@ import Quickshell
 import QtQuick
 import QtQuick.Shapes
 
+import qs.widgets
+import qs.components.containers
+import qs.services
 Scope {
     Time { id: timeSource; format: "+%I:%M %p" }
     
@@ -16,28 +19,63 @@ Scope {
                 implicitHeight: 37
                 anchors { top: true; left: true; right: true }
 
-                RhomboidCenter {
-                    x: (1920/2 - 35) 
-                    strokeWidth: 0
-                    y1: 37
-                    rhomWidth: 64
-                    rhomHeight: 38
+                Row {
+                    anchors.centerIn: parent
+                    spacing: -7
 
-                    fillGradient: LinearGradient {
-                        x1: 0; y1: 0
-                        x2: 0; y2: 30
-                        GradientStop { position: 0; color: "#ffd5b2" }
-                        GradientStop { position: 1; color: "#ff9c59" }
+                    RhomboidCenter {
+                        y1: 37
+                        rhomWidth: 64
+                        rhomHeight: 38
+
+                        fillGradient: LinearGradient {
+                            x1: 0; y1: 0
+                            x2: 0; y2: 30
+                            GradientStop { position: 0; color: "#ffd5b2" }
+                            GradientStop { position: 1; color: "#ff9c59" }
+                        }
+
+                        RhomboidCenter {
+                            anchors.horizontalCenter: parent.horizontalCenter
+
+                            ClockWidget {
+                                color: "#ffd5b2"
+                                font { bold: true }
+                                anchors.centerIn: parent
+                                time: timeSource.time
+                            }
+                        }
                     }
 
                     RhomboidCenter {
-                        anchors.horizontalCenter: parent.horizontalCenter
+                        y1: 37
+                        rhomWidth: 64
+                        rhomHeight: 38
+                        
+                        fillGradient: LinearGradient {
+                            x1: 0; y1: 0
+                            x2: 0; y2: 30
+                            GradientStop { position: 0; color: battery.percentage <= 15 ? "black" :"#ffd5b2" }
+                            GradientStop { position: 1; color: battery.percentage <= 15 ? "black" :"#ff9c59" }
+                        }
 
-                        ClockWidget {
-                            color: "#ffd5b2"
-                            font { bold: true }
-                            anchors.centerIn: parent
-                            time: timeSource.time
+                        RhomboidCenter {
+                            anchors.horizontalCenter: parent.horizontalCenter
+
+                            fillGradient: LinearGradient {
+                                x1: 0; y1: 0
+                                x2: 0; y2: 30
+
+                                GradientStop { position: 0; color: battery.percentage <= 15 ? "#00cec8" :"orange" }
+                                GradientStop { position: 1; color: battery.percentage <= 15 ? "#00cec8" :"red" }
+                            }
+
+                            BatteryWidget { 
+                                id: battery
+                                anchors.centerIn: parent
+                                color: battery.percentage <= 15 ? "black" :"#ffd5b2"
+                                font { bold: true }
+                            }
                         }
                     }
                 }
