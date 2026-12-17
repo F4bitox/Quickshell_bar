@@ -5,6 +5,7 @@ import QtQuick.Shapes
 import qs.widgets
 import qs.components.containers
 import qs.services
+
 Scope {
     Time { id: timeSource; format: "+%I:%M %p" }
     
@@ -21,7 +22,32 @@ Scope {
 
                 Row {
                     anchors.centerIn: parent
-                    spacing: -7
+                    spacing: -8
+
+                    RhomboidCenter {
+                        y1: 37
+                        rhomWidth: 35
+                        rhomHeight: 38
+
+                        fillGradient: LinearGradient {
+                            x1: 0; y1: 0
+                            x2: 0; y2: 30
+                            GradientStop { position: 0; color: battery.percentage <= 15 ? "black" :"#ffd5b2" }
+                            GradientStop { position: 1; color: battery.percentage <= 15 ? "black" :"#ff9c59" }
+                        }
+
+                        RhomboidCenter {
+                            x1: 2
+                            rhomWidth: 31
+
+                            WifiWidget {
+                                anchors.verticalCenter: parent.verticalCenter
+                                x: connected ? 13 : 12
+                                icon { pixelSize: connected ? 14 : 18 }
+                                iconColor: "#ffd5b2"
+                            }
+                        }
+                    }
 
                     RhomboidCenter {
                         y1: 37
@@ -78,6 +104,24 @@ Scope {
                                 fontBattery { bold: true; }
                                 iconBattery { pixelSize: 15 }
                             }
+                        }
+                    }
+                    
+                    RhomboidCenter {
+                        y1: 37
+                        rhomWidth: 35
+                        rhomHeight: 38
+
+                        fillGradient: LinearGradient {
+                            x1: 0; y1: 0
+                            x2: 0; y2: 30
+                            GradientStop { position: 0; color: battery.percentage <= 15 ? "black" :"#ffd5b2" }
+                            GradientStop { position: 1; color: battery.percentage <= 15 ? "black" :"#ff9c59" }
+                        }
+                        
+                        RhomboidCenter {
+                            x1: 2
+                            rhomWidth: 31
                         }
                     }
                 }
