@@ -10,6 +10,9 @@ Item {
     readonly property bool ready: device.ready
     readonly property int percentage: ready ? Math.round(device.percentage * 100) : 0
     readonly property bool charging: ready && device.state === UPowerDeviceState.Charging
+    readonly property real timeToEmpty: ready ? device.timeToEmpty : 0
+    readonly property real timeToFull: ready ? device.timeToFull : 0
+    
     property alias iconChargingColor: iconCharging.color
     property alias fontBatteryColor: textBattery.color
     property alias fontBattery: textBattery.font
