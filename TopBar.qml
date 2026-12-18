@@ -33,8 +33,8 @@ Scope {
                         fillGradient: LinearGradient {
                             x1: 0; y1: 0
                             x2: 0; y2: 30
-                            GradientStop { position: 0; color: battery.percentage <= 15 ? "black" :"#ffd5b2" }
-                            GradientStop { position: 1; color: battery.percentage <= 15 ? "black" :"#ff9c59" }
+                            GradientStop { position: 0; color: "#ffd5b2" }
+                            GradientStop { position: 1; color: "#ff9c59" }
                         }
 
                         RhomboidCenter {
@@ -117,8 +117,8 @@ Scope {
                         fillGradient: LinearGradient {
                             x1: 0; y1: 0
                             x2: 0; y2: 30
-                            GradientStop { position: 0; color: battery.percentage <= 15 ? "black" :"#ffd5b2" }
-                            GradientStop { position: 1; color: battery.percentage <= 15 ? "black" :"#ff9c59" }
+                            GradientStop { position: 0; color: "#ffd5b2" }
+                            GradientStop { position: 1; color: "#ff9c59" }
                         }
                         
                         RhomboidCenter {
@@ -168,6 +168,8 @@ Scope {
                             }
                         }
                     }
+
+                    
                 }
             }
         }
