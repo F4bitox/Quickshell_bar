@@ -1,6 +1,7 @@
 import Quickshell
 import QtQuick
 import QtQuick.Shapes
+import Quickshell.Services.UPower
 
 import qs.widgets
 import qs.components.containers
@@ -101,6 +102,7 @@ Scope {
                                 anchors.centerIn: parent
                                 fontBatteryColor: battery.percentage <= 15 ? "black" :"#ffd5b2"
                                 iconBatteryColor: battery.percentage <= 15 ? "black" :"#ffd5b2"
+                                iconChargingColor: "yellow"
                                 fontBattery { bold: true; }
                                 iconBattery { pixelSize: 15 }
                             }
@@ -122,6 +124,48 @@ Scope {
                         RhomboidCenter {
                             x1: 2
                             rhomWidth: 31
+
+                            PowerProfileWidget {
+                                x: {
+                                    switch (PowerProfiles.profile) {
+                                        case PowerProfile.Balanced:
+                                            12
+                                            break
+                                        case PowerProfile.Performance:
+                                            15
+                                            break
+                                        case PowerProfile.PowerSaver:
+                                            14
+                                            break
+                                    }
+                                }
+                                y: (parent.height / 4)
+                                iconProfile { pixelSize: 15 }
+                                iconColor: "#ffd5b2"
+                            }
+                            
+                            MouseArea {
+                                anchors.fill: parent
+                                onClicked: {
+                                    if (!PowerProfiles.hasPerformanceProfile) {
+                                        PowerProfiles.profile = (PowerProfiles.profile === PowerProfile.Balanced)
+                                            ? PowerProfile.PowerSaver
+                                            : PowerProfile.Balanced
+                                        return
+                                    }
+                                    switch (PowerProfiles.profile) {
+                                        case PowerProfile.Balanced:
+                                            PowerProfiles.profile = PowerProfile.Performance
+                                            break
+                                        case PowerProfile.Performance:
+                                            PowerProfiles.profile = PowerProfile.PowerSaver
+                                            break
+                                        case PowerProfile.PowerSaver:
+                                            PowerProfiles.profile = PowerProfile.Balanced
+                                            break
+                                    }
+                                }
+                            }
                         }
                     }
                 }

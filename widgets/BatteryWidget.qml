@@ -10,6 +10,7 @@ Item {
     readonly property bool ready: device.ready
     readonly property int percentage: ready ? Math.round(device.percentage * 100) : 0
     readonly property bool charging: ready && device.state === UPowerDeviceState.Charging
+    property alias iconChargingColor: iconCharging.color
     property alias fontBatteryColor: textBattery.color
     property alias fontBattery: textBattery.font
     property alias iconBatteryColor: iconBattery.color
@@ -20,7 +21,8 @@ Item {
         spacing: 1
 
         Text {
-            text: root.charging ? "⚡" : ""
+            id: iconCharging
+            text: root.charging ? "" : ""
             anchors.verticalCenter: parent.verticalCenter
             visible: root.charging
         }
