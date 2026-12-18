@@ -82,8 +82,8 @@ Scope {
                         fillGradient: LinearGradient {
                             x1: 0; y1: 0
                             x2: 0; y2: 30
-                            GradientStop { position: 0; color: battery.percentage <= 15 ? "black" :"#ffd5b2" }
-                            GradientStop { position: 1; color: battery.percentage <= 15 ? "black" :"#ff9c59" }
+                            GradientStop { position: 0; color: (battery.percentage <= 15 && !battery.charging) ? "black" :"#ffd5b2" }
+                            GradientStop { position: 1; color: (battery.percentage <= 15 && !battery.charging) ? "black" :"#ff9c59" }
                         }
 
                         RhomboidCenter {
@@ -93,15 +93,15 @@ Scope {
                                 x1: 0; y1: 0
                                 x2: 0; y2: 30
 
-                                GradientStop { position: 0; color: battery.percentage <= 15 ? "#00cec8" :"orange" }
-                                GradientStop { position: 1; color: battery.percentage <= 15 ? "#00cec8" :"red" }
+                                GradientStop { position: 0; color: (battery.percentage <= 15 && !battery.charging) ? "#00cec8" :"orange" }
+                                GradientStop { position: 1; color: (battery.percentage <= 15 && !battery.charging) ? "#00cec8" :"red" }
                             }
 
                             BatteryWidget { 
                                 id: battery
                                 anchors.centerIn: parent
-                                fontBatteryColor: battery.percentage <= 15 ? "black" :"#ffd5b2"
-                                iconBatteryColor: battery.percentage <= 15 ? "black" :"#ffd5b2"
+                                fontBatteryColor: (battery.percentage <= 15 && !battery.charging) ? "black" :"#ffd5b2"
+                                iconBatteryColor: (battery.percentage <= 15 && !battery.charging) ? "black" :"#ffd5b2"
                                 iconChargingColor: "yellow"
                                 fontBattery { bold: true; }
                                 iconBattery { pixelSize: 15 }
