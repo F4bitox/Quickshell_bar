@@ -37,32 +37,41 @@ Item {
             id: iconBattery
             anchors.verticalCenter: parent.verticalCenter
             text: {
-                if (root.ready){
-                    if (root.percentage < 10){
+                switch (root.ready) {
+                    case root.percentage < 10: 
                         ` 󰂎`
-                    } else if (root.percentage < 20) {
+                        break
+                    case root.percentage < 20:
                         ` 󰁺`
-                    } else if (root.percentage < 30) {
+                        break
+                    case root.percentage < 30:
                         ` 󰁻`
-                    } else if (root.percentage < 40) {
+                        break
+                    case root.percentage < 40:
                         ` 󰁼`
-                    } else if (root.percentage < 50) {
+                        break
+                    case root.percentage < 50:
                         ` 󰁽`
-                    } else if (root.percentage < 60) {
+                        break
+                    case root.percentage < 60:
                         ` 󰁾`
-                    } else if (root.percentage < 70) {
+                        break
+                    case root.percentage < 70:
                         ` 󰁿`
-                    } else if (root.percentage < 80) {
+                        break
+                    case root.percentage < 80:
                         ` 󰂀`
-                    } else if (root.percentage < 90) {
+                        break
+                    case root.percentage < 90:
                         ` 󰂁`
-                    } else if (root.percentage < 100) {
+                        break
+                    case root.percentage < 100:
                         ` 󰂂`
-                    } else if (root.percentage = 100) {
+                        break
+                    case root.percentage == 100:
                         ` 󰁹`
-                    }
-                } else {
-                    "--"
+                        break
+                    default: "--"
                 }
             }
         }
