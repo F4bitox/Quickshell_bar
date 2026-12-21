@@ -12,6 +12,8 @@ PanelWindow {
 
     property alias text: textPanel.text
     property alias textColor: textPanel.color
+    property alias backgroundColor: rect.color
+    property alias borderColor: rect.border
 
     Rectangle {
         id: rect

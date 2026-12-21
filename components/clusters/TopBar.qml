@@ -1,7 +1,9 @@
 import Quickshell
+import Quickshell.Services.UPower
+import Quickshell.Io
 import QtQuick
 import QtQuick.Shapes
-import Quickshell.Services.UPower
+
 
 import qs.widgets
 import qs.components.containers
@@ -15,6 +17,8 @@ PanelWindow {
     color: "transparent"
     implicitHeight: 37
     anchors { top: true; left: true; right: true }
+
+    property bool powerMenuAreaClicked: false
 
     Time { id: timeSource; format: "+%I:%M %p" }
     Time { id: daySource; format: "+%F" }
@@ -284,7 +288,26 @@ PanelWindow {
                     x: 14.5
                     y: 7
                 }
+
+                LazyLoader {
+                    active: root.powerMenuAreaClicked
+                    
+                    PowerMenu {}
+                }
             }
+            MouseArea {
+                id: powerMenuArea
+                anchors.fill: parent
+                onClicked: root.powerMenuAreaClicked = !root.powerMenuAreaClicked
+            }
+        }
+    }
+
+    IpcHandler {
+        target: "powerMenu"
+
+        function toggle(): void {
+            root.powerMenuAreaClicked = !root.powerMenuAreaClicked;
         }
     }
 }
