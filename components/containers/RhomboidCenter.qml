@@ -4,13 +4,14 @@ import QtQuick.Shapes
 Shape {
     id: shape
     preferredRendererType: Shape.CurveRenderer
+    
     property real rhomWidth: 60
     property real rhomHeight: 34
     property real angle: 80
-    property real y1: 35
     property real x1: 0
-    property real y2: y1 + (rhomHeight*Math.sin((angle * (-1)) * (Math.PI / 180)))
+    property real y1: 35
     property real x2: x1 + (rhomHeight*Math.cos((angle * (-1)) * (Math.PI / 180)))
+    property real y2: y1 + (rhomHeight*Math.sin((angle * (-1)) * (Math.PI / 180)))
 
     property alias fillGradient: path.fillGradient
     property alias strokeWidth: path.strokeWidth

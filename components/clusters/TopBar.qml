@@ -42,19 +42,21 @@ PanelWindow {
                 WifiWidget {
                     id: wifi
                     x: connected ? 13 : 12
-                    y: (parent.height / 4)
+                    y: connected ? (parent.height / 4) : 5.5
                     icon { pixelSize: connected ? 14 : 18 }
                     iconColor: "#ffd5b2"
                 }
 
-                InfoPanel {
-                    anchors { top:true; left: true }
-                    margins { top: 10; left: (880 - this.implicitWidth / 2) }
-                    visible: wifiArea.containsMouse
+                LazyLoader {
+                    active: wifiArea.containsMouse
 
-                    text: wifi.connectedNetwork ? `${wifi.connectedNetwork.name} ` : "Sin conexión 󰤭"
-                    textColor: "white"
-                    
+                    InfoPanel {
+                        anchors { top:true; left: true }
+                        margins { top: 10; left: (880 - this.implicitWidth / 2) }
+
+                        text: wifi.connectedNetwork ? `${wifi.connectedNetwork.name} ` : "Sin conexión 󰤭"
+                        textColor: "white"
+                    }
                 }
 
                 MouseArea {
@@ -87,13 +89,16 @@ PanelWindow {
                     time: timeSource.time
                 }
 
-                InfoPanel {
-                    anchors { top:true; left: true }
-                    margins { top: 10; left: (928 - this.implicitWidth / 2) }
-                    visible: clockArea.containsMouse
+                LazyLoader {
+                    active: clockArea.containsMouse
 
-                    text: daySource.time
-                    textColor: "white"
+                    InfoPanel {
+                        anchors { top:true; left: true }
+                        margins { top: 10; left: (928 - this.implicitWidth / 2) }
+
+                        text: daySource.time
+                        textColor: "white"
+                    }
                 }
 
                 MouseArea {
@@ -137,19 +142,22 @@ PanelWindow {
                     iconBattery { pixelSize: 15 }
                 }
 
-                InfoPanel {
-                    anchors { top: true; left: true }
-                    margins { top: 10; left: (990 - this.implicitWidth / 2) }
-                    visible: batteryArea.containsMouse
+                LazyLoader {
+                    active: batteryArea.containsMouse
 
-                    text: { if (!battery.charging) {
-                        return battery.timeToEmpty != 0 ? `Empty in ${Math.floor(battery.timeToEmpty / 3600)}h ${Math.floor((battery.timeToEmpty / 60) % 60)}m` : "Waiting for update..."
-                    } else if (battery.charging) {
-                        return battery.timeToFull != 0 ? `Full in ${Math.floor(battery.timeToFull / 3600)}h ${Math.floor((battery.timeToFull / 60) % 60)}m` : "Waiting for update..."
-                    } else {
-                        return "--"
-                    }}
-                    textColor: "white"
+                    InfoPanel {
+                        anchors { top: true; left: true }
+                        margins { top: 10; left: (990 - this.implicitWidth / 2) }
+
+                        text: { if (!battery.charging) {
+                            return battery.timeToEmpty != 0 ? `Empty in ${Math.floor((battery.timeToEmpty / 3600) % 3600)}h ${Math.floor((battery.timeToEmpty / 60) % 60)}m` : "          Unplugged\nWaiting for update..."
+                        } else if (battery.charging) {
+                            return battery.timeToFull != 0 ? `Full in ${Math.floor(battery.timeToFull / 3600)}h ${Math.floor((battery.timeToFull / 60) % 60)}m` : "            Plugged\nWaiting for update..."
+                        } else {
+                            return "--"
+                        } }
+                        textColor: "white"
+                    }
                 }
 
                 MouseArea {
@@ -196,23 +204,26 @@ PanelWindow {
                     iconColor: "#ffd5b2"
                 }
 
-                InfoPanel {
-                    anchors { top: true; left: true }
-                    margins { top: 10; left: (1038 - this.implicitWidth / 2) }
-                    visible: powerProfileArea.containsMouse
+                LazyLoader {
+                    active: powerProfileArea.containsMouse
 
-                    text: {
-                        switch (PowerProfiles.profile) {
-                            case PowerProfile.Balanced:
-                                return "profile: Balanced"
-                            case PowerProfile.Performance:
-                                return "profile: Performance"
-                            case PowerProfile.PowerSaver:
-                                return "profile: PowerSaver"
-                            default: "--"
+                    InfoPanel {
+                        anchors { top: true; left: true }
+                        margins { top: 10; left: (1038 - this.implicitWidth / 2) }
+
+                        text: {
+                            switch (PowerProfiles.profile) {
+                                case PowerProfile.Balanced:
+                                    return "profile: Balanced"
+                                case PowerProfile.Performance:
+                                    return "profile: Performance"
+                                case PowerProfile.PowerSaver:
+                                    return "profile: PowerSaver"
+                                default: "--"
+                            }
                         }
+                        textColor: "white"
                     }
-                    textColor: "white"
                 }
                 
                 MouseArea {
@@ -238,6 +249,40 @@ PanelWindow {
                                 break
                         }
                     }
+                }
+            }
+        }
+    }
+    
+    Row {
+        anchors.right: parent.right
+        spacing: -8
+
+        RhomboidSide {
+            reversed: true
+            rhomWidth: 35
+            rhomHeight: 38
+            y1: 37
+
+            fillGradient: LinearGradient {
+                x1: 0; y1: 0
+                x2: 0; y2: 30
+                GradientStop { position: 0; color: "#ffd5b2" }
+                GradientStop { position: 1; color: "#ff9c59" }
+            }
+
+            RhomboidSide {
+                anchors.centerIn: parent.centerIn
+                reversed: true
+                rhomWidth: 31
+                x1: 2
+
+                Text {
+                    text: "⏻"
+                    font { bold: true; pixelSize: 17 }
+                    color: "#ffd5b2"
+                    x: 14.5
+                    y: 7
                 }
             }
         }

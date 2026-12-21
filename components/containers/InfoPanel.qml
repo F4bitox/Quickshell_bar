@@ -4,7 +4,6 @@ import Quickshell.Wayland
 
 PanelWindow {
     id: root
-    visible: false
     exclusiveZone: 0
     implicitWidth: textPanel.width + 20
     implicitHeight: textPanel.height + 20
