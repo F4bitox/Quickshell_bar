@@ -1,7 +1,7 @@
 import Quickshell
 import QtQuick
 
-import qs.components.clusters
+import qs.components.bar
 
 Scope {
     Variants {

@@ -5,7 +5,7 @@ import QtQuick
 import QtQuick.Shapes
 
 import qs.services
-import qs.widgets.icons
+import qs.components.icons
 
 PanelWindow {
     id: root
@@ -115,16 +115,16 @@ PanelWindow {
     }
 
     Item {
-        focus: true
+        focus: PowerMenuActive.active
         anchors.fill: parent
 
         Keys.onPressed: (event) => {
             if (event.key === Qt.Key_Escape) {
-                root.visible = false;
+                PowerMenuActive.active = false;
                 event.accepted = true;
             } else if (event.key === Qt.Key_1) {
-                root.visible = false;
                 action.suspend();
+                PowerMenuActive.active = false;
                 event.accepted = true;
             } else if (event.key === Qt.Key_2) {
                 action.logout();
@@ -139,5 +139,4 @@ PanelWindow {
         }
     }
 
-    PowerActions { id: action }
 }

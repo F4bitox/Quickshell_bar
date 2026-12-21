@@ -8,6 +8,7 @@ import QtQuick.Shapes
 import qs.widgets
 import qs.components.containers
 import qs.services
+import qs.components.menus
 
 PanelWindow {
     id: root
@@ -17,8 +18,6 @@ PanelWindow {
     color: "transparent"
     implicitHeight: 37
     anchors { top: true; left: true; right: true }
-
-    property bool powerMenuAreaClicked: false
 
     Time { id: timeSource; format: "+%I:%M %p" }
     Time { id: daySource; format: "+%F" }
@@ -290,24 +289,27 @@ PanelWindow {
                 }
 
                 LazyLoader {
-                    active: root.powerMenuAreaClicked
-                    
+                    active: PowerMenuActive.active
+
                     PowerMenu {}
                 }
             }
+
+            PowerActions { id: action }
+
             MouseArea {
                 id: powerMenuArea
                 anchors.fill: parent
-                onClicked: root.powerMenuAreaClicked = !root.powerMenuAreaClicked
+                onClicked: PowerMenuActive.active = !PowerMenuActive.active
             }
         }
     }
-
+    
     IpcHandler {
         target: "powerMenu"
 
         function toggle(): void {
-            root.powerMenuAreaClicked = !root.powerMenuAreaClicked;
+            PowerMenuActive.active = !PowerMenuActive.active;
         }
     }
 }
