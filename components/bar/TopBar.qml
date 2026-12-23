@@ -276,11 +276,58 @@ PanelWindow {
             RhomboidCenter {
                 x1: 2
 
+                MemoryWidget {
+                    id: memory
+                    textColor: "#ffd5b2"
+                    textFont { bold: true; }
+                    iconFont { pixelSize: 15 }
+                    iconY: -1
+                    x: (parent.width / 5)
+                    y: (parent.height / 4)
+                }
+            }
+
+            LazyLoader {
+                active: memoryArea.containsMouse
+
+                InfoPanel {
+                    anchors { top: true; left: true }
+                    margins { top: 10; left: (1790 - this.implicitWidth / 2) }
+
+                    text: `Mem: ${memory.memUsed}Gi/${memory.memTotal}Gi used`
+                    textColor: "white"
+                }
+            }
+
+            MouseArea {
+                id: memoryArea
+                hoverEnabled: true
+                anchors.fill: parent
+            }
+        }
+
+        RhomboidCenter {
+            y1: 37
+            rhomWidth: 64
+            rhomHeight: 38
+
+            fillGradient: LinearGradient {
+                x1: 0; y1: 0
+                x2: 0; y2: 30
+                GradientStop { position: 0; color: "#ffd5b2" }
+                GradientStop { position: 1; color: "#ff9c59" }
+            }
+
+            RhomboidCenter {
+                x1: 2
+
                 TemperatureWidget {
                     x: (parent.width / 4)
                     y: (parent.height / 4)
                     textColor: "#ffd5b2"
                     textFont { bold: true }
+                    iconFont { pixelSize: 16 }
+                    iconY: -3
                 }
             }
         }

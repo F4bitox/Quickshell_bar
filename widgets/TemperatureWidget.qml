@@ -5,9 +5,11 @@ Item {
     id: root
     required property color textColor
     property alias textFont: temperatureText.font
+    property alias iconFont: temperatureIcon.font
+    property alias iconY: temperatureIcon.y
 
     Row {
-        spacing: 2
+        spacing: 3
 
         Text {
             id: temperatureText
