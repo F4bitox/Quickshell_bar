@@ -261,6 +261,30 @@ PanelWindow {
         anchors.right: parent.right
         spacing: -8
 
+        RhomboidCenter {
+            y1: 37
+            rhomWidth: 64
+            rhomHeight: 38
+
+            fillGradient: LinearGradient {
+                x1: 0; y1: 0
+                x2: 0; y2: 30
+                GradientStop { position: 0; color: "#ffd5b2" }
+                GradientStop { position: 1; color: "#ff9c59" }
+            }
+
+            RhomboidCenter {
+                x1: 2
+
+                TemperatureWidget {
+                    x: (parent.width / 4)
+                    y: (parent.height / 4)
+                    textColor: "#ffd5b2"
+                    textFont { bold: true }
+                }
+            }
+        }
+
         RhomboidSide {
             reversed: true
             rhomWidth: 35
@@ -275,7 +299,6 @@ PanelWindow {
             }
 
             RhomboidSide {
-                anchors.centerIn: parent.centerIn
                 reversed: true
                 rhomWidth: 31
                 x1: 2
@@ -302,14 +325,6 @@ PanelWindow {
                 anchors.fill: parent
                 onClicked: PowerMenuActive.active = !PowerMenuActive.active
             }
-        }
-    }
-    
-    IpcHandler {
-        target: "powerMenu"
-
-        function toggle(): void {
-            PowerMenuActive.active = !PowerMenuActive.active;
         }
     }
 }
