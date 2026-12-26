@@ -22,9 +22,75 @@ PanelWindow {
     Time { id: timeSource; format: "+%I:%M %p" }
     Time { id: daySource; format: "+%F" }
 
+    property bool volumeSliderHovered: false
+
     Row {
         anchors.centerIn: parent
         spacing: -8
+
+        RhomboidCenter {
+            y1: 37
+            rhomWidth: 31
+            rhomHeight: 38
+
+            fillGradient: LinearGradient {
+                x1: 0; y1: 0
+                x2: 0; y2: 30
+                GradientStop { position: 0; color: "#ffd5b2" }
+                GradientStop { position: 1; color: "#ff9c59" }
+            }
+
+            RhomboidCenter {
+                x1: 2
+
+                MouseArea {
+                    id: volumeArea
+                    hoverEnabled: true
+                    anchors.fill: parent
+                }
+
+                LazyLoader{
+                    id: volumeSliderLoader
+                    active: volumeArea.containsMouse || volumeSliderHovered
+
+                    VolumeSlider {
+                        id: volumeSlider
+                        anchors { top: true; left: true }
+                        margins { top: -37; left: (862 - width / 2) }
+                        volumeQuantity: {
+                            if (volume.audio) {
+                                volume.audio.volume
+                            } else {
+                                0
+                            }
+                        }
+
+                        onMuted: {
+                            if (volume.audio) {
+                                volume.audio.muted = !volume.audio.muted
+                            }
+                            else "--"
+                        }
+                        onWheel: (wheel) => {
+                            const delta = wheel.angleDelta.y > 0 ? 0.05 : -0.05
+                            volume.audio.volume = Math.max(0, Math.min(1.0, volume.audio.volume + delta))
+                        }
+                        onSliderClicked: (slider) => {
+                            volume.audio.volume = Math.max(0, Math.min(1.0, slider))
+                        }
+
+                        onContainsMouseChanged: root.volumeSliderHovered = containsMouse
+                    }
+                }
+
+                VolumeWidget {
+                    id: volume
+                    textColor: "#ffd5b2"
+                    x: (parent.width / 6)
+                    y: (parent.height / 4)
+                }
+            }
+        }
 
         RhomboidCenter {
             y1: 37
@@ -55,7 +121,7 @@ PanelWindow {
 
                     InfoPanel {
                         anchors { top:true; left: true }
-                        margins { top: 10; left: (880 - this.implicitWidth / 2) }
+                        margins { top: 10; left: (892 - this.implicitWidth / 2) }
 
                         text: wifi.connectedNetwork ? `${wifi.connectedNetwork.name} ` : "Sin conexión 󰤭"
                         textColor: "white"
@@ -97,7 +163,7 @@ PanelWindow {
 
                     InfoPanel {
                         anchors { top:true; left: true }
-                        margins { top: 10; left: (928 - this.implicitWidth / 2) }
+                        margins { top: 10; left: (938 - this.implicitWidth / 2) }
 
                         text: daySource.time
                         textColor: "white"
@@ -150,7 +216,7 @@ PanelWindow {
 
                     InfoPanel {
                         anchors { top: true; left: true }
-                        margins { top: 10; left: (990 - this.implicitWidth / 2) }
+                        margins { top: 10; left: (1002 - this.implicitWidth / 2) }
 
                         text: { if (!battery.charging) {
                             return battery.timeToEmpty != 0 ? `Empty in ${Math.floor((battery.timeToEmpty / 3600) % 3600)}h ${Math.floor((battery.timeToEmpty / 60) % 60)}m` : "          Unplugged\nWaiting for update..."
@@ -212,7 +278,7 @@ PanelWindow {
 
                     InfoPanel {
                         anchors { top: true; left: true }
-                        margins { top: 10; left: (1038 - this.implicitWidth / 2) }
+                        margins { top: 10; left: (1050 - this.implicitWidth / 2) }
 
                         text: {
                             switch (PowerProfiles.profile) {
@@ -282,7 +348,7 @@ PanelWindow {
                     textFont { bold: true; }
                     iconFont { pixelSize: 15 }
                     iconY: -1
-                    x: (parent.width / 5)
+                    x: (parent.width / 4)
                     y: (parent.height / 4)
                 }
             }
@@ -323,7 +389,7 @@ PanelWindow {
 
                 TemperatureWidget {
                     x: (parent.width / 4)
-                    y: (parent.height / 4)
+                    y: (parent.height / 3.4)
                     textColor: "#ffd5b2"
                     textFont { bold: true }
                     iconFont { pixelSize: 16 }
