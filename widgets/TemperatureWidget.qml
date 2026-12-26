@@ -12,7 +12,7 @@ Item {
         spacing: 3
 
         Text {
-            id: temperatureText
+            id: temperatureText 
             color: root.textColor
         }
 
@@ -25,11 +25,11 @@ Item {
 
     Process {
         id: temperatureProc
-        command: [ "sh", "-c", "sensors | grep 'Package id 0' | awk '{print $4}' | tr -d '+.0'" ]
+        command: [ "sh", "-c", "sensors | grep 'Package id 0' | awk '{print $4}' | tr -d '+°C' | sed 's/\.0$//'" ]
         running: true
 
         stdout: StdioCollector {
-            onStreamFinished: temperatureText.text = this.text;
+            onStreamFinished: temperatureText.text = this.text.trim() + "°C";
         }
     }
 
