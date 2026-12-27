@@ -25,6 +25,63 @@ PanelWindow {
     property bool volumeSliderHovered: false
 
     Row {
+        anchors.left: parent.left
+        spacing: -8
+
+        RhomboidSide {
+            rhomWidth: 35
+            rhomHeight: 38
+            y1: 37
+
+            fillGradient: LinearGradient {
+                x1: 0; y1: 0
+                x2: 0; y2: 30
+                GradientStop { position: 0; color: "#ffd5b2" }
+                GradientStop { position: 1; color: "#ff9c59" }
+            }
+
+            RhomboidSide {
+                rhomWidth: 31
+                x1: 2
+
+                Text {
+                    anchors.centerIn: parent
+                    text: ""
+                    font { bold: true; pixelSize: 15 }
+                    color: "#ffd5b2"
+                }
+            }
+        }
+
+        RhomboidCenter {
+            rhomWidth: 340
+            rhomHeight: 38
+            y1: 37
+
+            fillGradient: LinearGradient {
+                x1: 0; y1: 0
+                x2: 0; y2: 30
+                GradientStop { position: 0; color: "#ffd5b2" }
+                GradientStop { position: 1; color: "#ff9c59" }
+            }
+
+            Row {
+                x: 2
+                spacing: -3
+
+                Repeater {
+                    model: 10
+                    delegate: WorkspacesWidget {
+                        rhomWidth: 31
+                        textFont { bold: isCurrent ? true : false }
+                        textColor: isCurrent ? "#ffd5b2" : "#ff9c59"
+                    }
+                }
+            }
+        }
+    }
+
+    Row {
         anchors.centerIn: parent
         spacing: -8
 
